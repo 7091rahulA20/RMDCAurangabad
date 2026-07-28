@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RMDC — Home</title>
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: "#eef4ff",
+                            100: "#dbe7fe",
+                            500: "#3b5fe0",
+                            600: "#2f4bc4",
+                            700: "#263ca0"
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        /* ---------- SLIDER STYLES ---------- */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            z-index: 1;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 2;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ensure the slider container holds the slides */
+        #slider {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* card hover effect */
+        .card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+        }
+    </style>
+    <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="home" class="bg-gray-50">
+
+    <div id="navbar"></div>
+
+    <!-- ========== HERO SLIDER ========== -->
+    <section class="relative w-full h-[90vh] overflow-hidden">
+
+        <!-- Slides -->
+        <div id="slider">
+
+            <div class="slide active">
+                <img src="./assets/images/home1.jpg" alt="College Campus View" />
+            </div>
+
+            <div class="slide">
+                <img src="./assets/images/home2.jpg" alt="College Library" />
+            </div>
+
+            <div class="slide">
+                <img src="./assets/images/home3.jpg" alt="College Students" />
+            </div>
+
+        </div>
+
+        <!-- Overlay -->
+        <div class="absolute inset-0 bg-black/50 z-10"></div>
+
+        <!-- Hero Content -->
+        <div class="absolute inset-0 flex items-center justify-center z-20">
+            <div class="text-center text-white px-4">
+
+                <h1 class="text-4xl md:text-6xl font-bold mb-5">
+                    Shape Your Future with Ranjan Mamta Degree College
+                </h1>
+
+                <p class="text-lg md:text-xl max-w-2xl mx-auto mb-8">
+                    A trusted institution in Aurangabad, Bihar, offering quality higher education, experienced faculty, modern learning facilities,
+                     and a student-focused environment to help you achieve your academic and career goals.
+                </p>
+
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="admissions.html"
+                    class="bg-white text-green-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">
+                    Explore Courses
+                </a>
+
+                <a href="conatct.html"
+                class="border border-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-green-700 transition">
+                Contact Us
+            </a>
+        </div>
+
+    </div>
+</div>
+
+</section>
+
+<!-- ========== PRINCIPAL'S MESSAGE ========== -->
+<!-- <section class="max-w-6xl mx-auto px-4 py-16">
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 md:flex items-center gap-8">
+        <div class="text-6xl mb-4 md:mb-0">🏛️</div>
+        <div>
+            <h2 class="text-xl font-bold text-gray-800 mb-2">Principal's Message</h2>
+            <p id="principal-message" class="text-gray-500 text-sm leading-relaxed">Loading message...</p>
+        </div>
+    </div>
+</section> -->
+
+<!-- ========== ABOUT COLLEGE ========== -->
+<section class="max-w-6xl mx-auto px-4 py-16">
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 md:flex items-center gap-8">
+
+        <!-- Icon -->
+        <div class="text-6xl mb-4 md:mb-0">
+            🎓
+        </div>
+
+        <!-- Content -->
+        <div>
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">
+                About Ranjan Mamta Degree College
+            </h2>
+
+            <p id="about-college" class="text-gray-600 leading-8">
+                Ranjan Mamta Degree College, Aurangabad, Bihar, is committed to
+                providing quality higher education through academic excellence,
+                experienced faculty, and a student-friendly learning environment.
+                The college offers undergraduate programs designed to prepare
+                students for successful careers and responsible citizenship. With
+                modern classrooms, a disciplined campus, and a focus on holistic
+                development, the institution encourages students to achieve their
+                academic and personal goals.
+            </p>
+
+            <div class="mt-6">
+                <a href="about.html"
+                    class="inline-flex items-center px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
+                    Read More →
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ========== WHY US ========== -->
+<!-- ========== WHY CHOOSE RANJAN MAMTA DEGREE COLLEGE ========== -->
+<section class="max-w-6xl mx-auto px-4 py-16">
+    
+    <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-800">
+            Why Choose Ranjan Mamta Degree College?
+        </h2>
+        <p class="text-gray-500 mt-3 max-w-2xl mx-auto">
+            We are committed to providing quality education, experienced faculty,
+            modern learning facilities, and a student-friendly environment that
+            helps every learner achieve academic excellence.
+        </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Card 1 -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 text-center hover:shadow-lg transition duration-300">
+            <div class="text-5xl mb-4">👨‍🏫</div>
+            <h3 class="text-lg font-semibold text-gray-800">
+                Experienced Faculty
+            </h3>
+            <p class="text-gray-500 mt-3 text-sm leading-6">
+                Learn from qualified and dedicated teachers committed to academic excellence.
+            </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 text-center hover:shadow-lg transition duration-300">
+            <div class="text-5xl mb-4">📚</div>
+            <h3 class="text-lg font-semibold text-gray-800">
+                Quality Education
+            </h3>
+            <p class="text-gray-500 mt-3 text-sm leading-6">
+                Comprehensive undergraduate programs designed to build strong academic foundations.
+            </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 text-center hover:shadow-lg transition duration-300">
+            <div class="text-5xl mb-4">🏫</div>
+            <h3 class="text-lg font-semibold text-gray-800">
+                Modern Learning Environment
+            </h3>
+            <p class="text-gray-500 mt-3 text-sm leading-6">
+                Spacious classrooms, library, and campus facilities that support effective learning.
+            </p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 text-center hover:shadow-lg transition duration-300">
+            <div class="text-5xl mb-4">🌟</div>
+            <h3 class="text-lg font-semibold text-gray-800">
+                Student Development
+            </h3>
+            <p class="text-gray-500 mt-3 text-sm leading-6">
+                We encourage overall personality development through academics and extracurricular activities.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========== FACILITIES ========== -->
+<section class="max-w-7xl mx-auto px-4 py-16">
+
+    <!-- Section Heading -->
+    <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-800">
+            Campus Facilities
+        </h2>
+        <p class="text-gray-500 mt-3 max-w-2xl mx-auto">
+            Our campus provides modern facilities and a comfortable learning
+            environment to support students in their academic and personal growth.
+        </p>
+    </div>
+
+    <!-- Facilities Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- Library -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-xl transition duration-300">
+            <img src="assets/images/librh.webp" alt="Library"
+                class="w-full h-56 object-cover">
+            <div class="p-6">
+                <div class="text-4xl mb-3">📚</div>
+                <h3 class="text-xl font-semibold text-gray-800">Library</h3>
+                <p class="text-gray-500 mt-2 text-sm leading-6">
+                    A well-stocked library with textbooks, reference books,
+                    journals, and study resources.
+                </p>
+            </div>
+        </div>
+
+        <!-- Computer Lab -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-xl transition duration-300">
+            <img src="assets/images/computerlab.jpg" alt="Computer Lab"
+                class="w-full h-56 object-cover">
+            <div class="p-6">
+                <div class="text-4xl mb-3">💻</div>
+                <h3 class="text-xl font-semibold text-gray-800">Computer Lab</h3>
+                <p class="text-gray-500 mt-2 text-sm leading-6">
+                    Modern computer laboratories equipped for practical learning
+                    and digital education.
+                </p>
+            </div>
+        </div>
+
+        <!-- Smart Classrooms -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-xl transition duration-300">
+            <img src="assets/images/smartc.png" alt="Smart Classroom"
+                class="w-full h-56 object-cover">
+            <div class="p-6">
+                <div class="text-4xl mb-3">🏫</div>
+                <h3 class="text-xl font-semibold text-gray-800">Smart Classrooms</h3>
+                <p class="text-gray-500 mt-2 text-sm leading-6">
+                    Spacious classrooms designed to provide an engaging learning
+                    experience.
+                </p>
+            </div>
+        </div>
+
+        <!-- Playground -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-xl transition duration-300">
+            <img src="assets/images/home3.jpg" alt="Playground"
+                class="w-full h-56 object-cover">
+            <div class="p-6">
+                <div class="text-4xl mb-3">⚽</div>
+                <h3 class="text-xl font-semibold text-gray-800">Sports & Playground</h3>
+                <p class="text-gray-500 mt-2 text-sm leading-6">
+                    Sports facilities that encourage physical fitness and
+                    extracurricular activities.
+                </p>
+            </div>
+        </div>
+
+        <!-- Canteen -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-xl transition duration-300">
+            <img src="assets/images/actvit.webp" alt="Canteen"
+                class="w-full h-56 object-cover">
+            <div class="p-6">
+                <div class="text-4xl mb-3">🎭</div>
+                <h3 class="text-xl font-semibold text-gray-800"> Student Activities</h3>
+                <p class="text-gray-500 mt-2 text-sm leading-6">
+                    Students actively participate in cultural programs, seminars,
+            workshops, sports events, competitions, and extracurricular
+            activities that encourage leadership, creativity, and teamwork.
+                </p>
+            </div>
+        </div>
+
+        <!-- Student Support -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-xl transition duration-300">
+            <img src="assets/images/supportstd.jpg" alt="Student Support"
+                class="w-full h-56 object-cover">
+            <div class="p-6">
+                <div class="text-4xl mb-3">🤝</div>
+                <h3 class="text-xl font-semibold text-gray-800">Student Support</h3>
+                <p class="text-gray-500 mt-2 text-sm leading-6">
+                    Academic guidance and student support services to help learners
+                    throughout their educational journey.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========== LATEST NOTICES ========== -->
+<!-- <section class="max-w-6xl mx-auto px-4 py-16">
+    <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-bold text-gray-800">Latest Notices</h2>
+        <a href="notices.html" class="text-sm text-primary-600 font-medium hover:underline">View all →</a>
+    </div>
+    <div id="notice-list" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <p class="text-gray-400 text-sm">Loading notices...</p>
+    </div>
+</section> -->
+
+<div id="footer"></div>
+
+<!-- ========== SCRIPTS ========== -->
+<script src="assets/js/api.js"></script>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/main.js"></script>
+
+<!-- ========== SLIDER SCRIPT (FIXED) ========== -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+
+        const slides = document.querySelectorAll('.slide');
+
+        // guard: no slides → exit
+        if (!slides || slides.length === 0) return;
+
+        let current = 0;
+
+        function goToSlide(index) {
+            // remove active from all
+            slides.forEach(function(s) {
+                s.classList.remove('active');
+            });
+            // add active to target
+            slides[index].classList.add('active');
+        }
+
+        function nextSlide() {
+            current = (current + 1) % slides.length;
+            goToSlide(current);
+        }
+
+        // start the interval
+        setInterval(nextSlide, 3000);
+
+        // (optional) pause on hover
+        const container = document.getElementById('slider');
+        if (container) {
+            let timer = null;
+            container.addEventListener('mouseenter', function() {
+                // we could clear the interval, but let's keep it simple
+                // just store the timer id and clear it if needed
+            });
+        }
+
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: { primary: { 50:"#eef4ff",100:"#dbe7fe",500:"#3b5fe0",600:"#2f4bc4",700:"#263ca0" } } } }
+    };
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="dashboard" class="bg-gray-50">
+
+  <div id="navbar"></div>
+
+  <section class="max-w-6xl mx-auto px-4 py-10">
+    <!-- Profile header -->
+    <div id="profile-card" class="bg-white rounded-2xl border border-gray-100 p-6 flex items-center gap-6 mb-8">
+      <p class="text-gray-400 text-sm">Lorem ipsum dolor sit amet consectetur adipisicing elit. Amet consectetur similique tempora repudiandae libero inventore itaque aperiam nemo laudantium. Modi tempora necessitatibus odio explicabo amet aperiam similique, inventore voluptatem illo.</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="flex gap-2 mb-6 border-b border-gray-200">
+      <button class="tab-btn active-tab" data-tab="attendance">Attendance</button>
+      <button class="tab-btn" data-tab="results">Results</button>
+      <button class="tab-btn" data-tab="fees">Fees</button>
+    </div>
+
+    <!-- Attendance Tab -->
+    <div id="tab-attendance" class="tab-panel">
+      <div id="attendance-summary" class="mb-4"></div>
+      <div class="bg-white rounded-xl border border-gray-100 overflow-hidden">
+        <table class="w-full text-sm">
+          <thead class="bg-gray-50 text-gray-500 text-left">
+            <tr><th class="px-4 py-3">Date</th><th class="px-4 py-3">Subject</th><th class="px-4 py-3">Status</th></tr>
+          </thead>
+          <tbody id="attendance-rows">
+            <tr><td colspan="3" class="px-4 py-6 text-center text-gray-400">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Results Tab -->
+    <div id="tab-results" class="tab-panel hidden">
+      <div id="results-list" class="space-y-4">
+        <p class="text-gray-400 text-sm">Loading results...</p>
+      </div>
+    </div>
+
+    <!-- Fees Tab -->
+    <div id="tab-fees" class="tab-panel hidden">
+      <div id="fees-list" class="space-y-4">
+        <p class="text-gray-400 text-sm">Loading fee status...</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer"></div>
+
+  <style>
+    .tab-btn { padding: 10px 16px; font-size: 14px; font-weight: 500; color: #6b7280; border-bottom: 2px solid transparent; }
+    .tab-btn.active-tab { color: #263ca0; border-color: #263ca0; }
+  </style>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

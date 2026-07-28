@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notices — Greenfield College</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: { primary: { 50:"#eef4ff",100:"#dbe7fe",500:"#3b5fe0",600:"#2f4bc4",700:"#263ca0" } } } }
+    };
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="notices" class="bg-gray-50">
+
+  <div id="navbar"></div>
+
+  <!-- <section class="hero-gradient text-white py-16 text-center">
+    <h1 class="text-3xl md:text-4xl font-extrabold">Notices & Announcements</h1>
+    <p class="text-primary-50 mt-2">Stay updated with the latest college news</p>
+  </section> -->
+
+  <section class="max-w-4xl mx-auto px-4 py-16">
+    <div id="notice-full-list" class="space-y-4">
+      <p class="text-gray-400 text-sm">Lorem ipsum dolor sit amet consectetur adipisicing elit. Libero molestias, architecto reprehenderit adipisci quaerat voluptatum qui ducimus ea earum iure. Rerum incidunt id deserunt, quibusdam ipsam voluptate debitis ullam ducimus?</p>
+    </div>
+  </section>
+
+  <div id="footer"></div>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    async function loadAllNotices() {
+      const container = document.getElementById("notice-full-list");
+      try {
+        const { data } = await apiRequest("/notices/public");
+        if (data.notices.length === 0) {
+          container.innerHTML = `<p class="text-gray-400 text-sm">No notices published yet.</p>`;
+          return;
+        }
+        container.innerHTML = data.notices
+          .map(
+            (n) => `
+            <div class="bg-white rounded-xl border border-gray-100 p-6 card-hover">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-primary-600 uppercase">${n.category}</span>
+                <span class="text-xs text-gray-400">${new Date(n.createdAt).toLocaleDateString()}</span>
+              </div>
+              <h3 class="font-semibold text-gray-800 mt-2">${n.title}</h3>
+              <p class="text-sm text-gray-500 mt-2">${n.description}</p>
+              ${n.attachment?.url ? `<a href="${n.attachment.url}" target="_blank" class="text-xs text-primary-600 hover:underline mt-2 inline-block">📎 View attachment</a>` : ""}
+            </div>`
+          )
+          .join("");
+      } catch (err) {
+        container.innerHTML = `<p class="text-red-400 text-sm">Could not load notices. Is the backend running?</p>`;
+      }
+    }
+    loadAllNotices();
+  </script>
+</body>
+</html>

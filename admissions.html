@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admissions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: { primary: { 50:"#eef4ff",100:"#dbe7fe",500:"#3b5fe0",600:"#2f4bc4",700:"#263ca0" } } } }
+    };
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="admissions" class="bg-gray-50">
+
+  <div id="navbar"></div>
+
+  <!-- <section class="hero-gradient text-white py-16 text-center">
+    <h1 class="text-3xl md:text-4xl font-extrabold">Admissions Open</h1>
+    <p class="text-primary-50 mt-2">Explore our courses and start your journey with us</p>
+  </section> -->
+
+  <section class="max-w-6xl mx-auto px-4 py-16">
+    <div id="courses-list" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <p class="text-gray-400 text-sm">Loading courses...</p>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-gray-100 p-8 mt-12 text-center">
+      <h2 class="text-xl font-bold text-gray-800 mb-2">Admission Process</h2>
+      <p class="text-sm text-gray-500 max-w-2xl mx-auto">
+        Ranjan Mamta Degree College welcomes students who aspire to build a successful academic and professional future.
+         The admission process is designed to be simple, transparent, and student-friendly.
+          Candidates seeking admission are required to visit the college admission office and submit the prescribed application form along with the necessary academic documents for verification. 
+          Admissions are granted based on eligibility criteria and the successful completion of all required formalities. After confirmation of admission, students receive access to the college's academic services, including attendance, notices,
+           examination updates, results, and other important information through the Student ERP Portal. Students are advised to contact the college admission office for the latest admission guidelines, course details, required documents, and other important updates.
+        
+      </p>
+    </div>
+  </section>
+  
+
+  <div id="footer"></div>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    async function loadCourses() {
+      const container = document.getElementById("courses-list");
+      try {
+        const { data } = await apiRequest("/admin/courses/public");
+        if (data.courses.length === 0) {
+          container.innerHTML = `<p class="text-gray-400 text-sm">No courses published yet. Please check back soon.</p>`;
+          return;
+        }
+        container.innerHTML = data.courses
+          .map(
+            (c) => `
+            <div class="bg-white rounded-xl border border-gray-100 p-6 card-hover">
+              <span class="text-xs font-medium text-primary-600 uppercase">${c.code}</span>
+              <h3 class="font-semibold text-gray-800 mt-1">${c.name}</h3>
+              <p class="text-sm text-gray-500 mt-2">${c.description || ""}</p>
+              <div class="flex gap-4 mt-4 text-xs text-gray-400">
+                <span>🏫 ${c.department}</span>
+                <span>⏳ ${c.durationYears} yrs</span>
+                <span>💺 ${c.totalSeats} seats</span>
+              </div>
+            </div>`
+          )
+          .join("");
+      } catch (err) {
+        container.innerHTML = `<p class="text-red-400 text-sm">Could not load courses. Is the backend running?</p>`;
+      }
+    }
+    loadCourses();
+  </script>
+</body>
+</html>

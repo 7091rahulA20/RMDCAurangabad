@@ -1,0 +1,29 @@
+/* Small custom styles layered on top of Tailwind (CDN) */
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.navlink {
+  transition: color 0.2s ease;
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, #263ca0 0%, #3b5fe0 60%, #5b7cf0 100%);
+}
+
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 8px;
+}
