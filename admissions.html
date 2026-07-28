@@ -48,9 +48,9 @@
     async function loadCourses() {
       const container = document.getElementById("courses-list");
       try {
- const { data } = await apiRequest("/admin/courses/public");
+const { data } = await apiRequest("/admin/courses/public");
 
-const courses = data.data.courses;
+const courses = data.courses;
 
 if (courses.length === 0) {
   container.innerHTML = `<p class="text-gray-400 text-sm">No courses published yet. Please check back soon.</p>`;
