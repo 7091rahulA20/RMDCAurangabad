@@ -48,12 +48,16 @@
     async function loadCourses() {
       const container = document.getElementById("courses-list");
       try {
-        const { data } = await apiRequest("/admin/courses/public");
-        if (data.courses.length === 0) {
-          container.innerHTML = `<p class="text-gray-400 text-sm">No courses published yet. Please check back soon.</p>`;
-          return;
-        }
-        container.innerHTML = data.courses
+ const { data } = await apiRequest("/admin/courses/public");
+
+const courses = data.data.courses;
+
+if (courses.length === 0) {
+  container.innerHTML = `<p class="text-gray-400 text-sm">No courses published yet. Please check back soon.</p>`;
+  return;
+}
+
+container.innerHTML = courses
           .map(
             (c) => `
             <div class="bg-white rounded-xl border border-gray-100 p-6 card-hover">
